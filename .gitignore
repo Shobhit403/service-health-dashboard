@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# original download; the app reads data/service-usage.json
+/service-usage.json

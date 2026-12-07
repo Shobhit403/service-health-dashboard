@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M1 12 5 7l3 3 7-8%27 fill=%27none%27 stroke=%27%23257de0%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="viz-root">
+    <header class="top">
+      <div>
+        <h1>Service health</h1>
+        <p class="sub" id="subtitle">Loading…</p>
+      </div>
+      <form class="filters" id="filters" aria-label="Filters">
+        <label>Service
+          <select id="f-service"><option value="">All services</option></select>
+        </label>
+        <label>From <input type="date" id="f-from"></label>
+        <label>To <input type="date" id="f-to"></label>
+        <label>Search <input type="search" id="f-search" placeholder="Filter table…" autocomplete="off"></label>
+        <button type="button" id="f-reset">Reset</button>
+      </form>
+    </header>
+
+    <p class="error" id="error" hidden></p>
+
+    <section aria-labelledby="h-attention">
+      <h2 id="h-attention">Needs attention</h2>
+      <div id="alerts" class="alerts"></div>
+    </section>
+
+    <section aria-labelledby="h-kpis">
+      <h2 id="h-kpis" class="visually-hidden">Headline numbers</h2>
+      <div id="kpis" class="kpis"></div>
+    </section>
+
+    <section aria-labelledby="h-services">
+      <h2 id="h-services">Services <span class="hint">Click a row to focus on that service. Sorted worst first.</span></h2>
+      <div class="table-wrap">
+        <table id="services">
+          <thead>
+            <tr>
+              <th scope="col">Status</th>
+              <th scope="col">Service</th>
+              <th scope="col" class="num">Requests / day</th>
+              <th scope="col" class="num">Error rate</th>
+              <th scope="col" class="num">p95 latency</th>
+              <th scope="col" class="num">Cost (7d)</th>
+              <th scope="col">p95, whole range</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="window-note"></p>
+    </section>
+
+    <section aria-labelledby="h-trend">
+      <h2 id="h-trend">Daily trend</h2>
+      <div id="charts" class="charts"></div>
+    </section>
+
+    <section aria-labelledby="h-quality">
+      <details id="quality">
+        <summary><h2 id="h-quality">Data quality</h2> <span id="quality-count" class="hint"></span></summary>
+        <p class="hint">Problems found in the source file and what the dashboard did about each one. Every number on this page uses the cleaned data.</p>
+        <ul id="quality-list"></ul>
+      </details>
+    </section>
+  </main>
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
